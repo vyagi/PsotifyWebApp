@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Psotify Songs</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            padding: 30px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+        }
+
+        th, td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #4c4cff;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Psotify Songs</h1>
+    <table id="songsTable">
+        <thead>
+            <tr><th>Title</th><th>Artist</th></tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+    <script>
+        const apiUrl = "https://psotifyapi12345.azurewebsites.net/api/Songs";
+
+        async function loadSongs() {
+            const response = await fetch(apiUrl);
+            const songs = await response.json();
+
+            document.querySelector("#songsTable tbody").innerHTML = songs
+                .map(song => `<tr><td>${song.title}</td><td>${song.artist}</td></tr>`)
+                .join("");
+        }
+        loadSongs();
+    </script>
+</body>
+</html>
